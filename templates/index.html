@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Example page</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+    <body>
+        <main>
+            <h1>Example page</h1>
+            {% if not session.get('username') %}
+            <form method="post">
+                <label for="name">Enter your name:</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+                <button type="submit">Submit</button>
+            </form>
+            {% else %}
+            <p>The text in this page has been dynamically sent from a server. It may even have your name if you have signed in.</p>
+            <p>{{ text }}</p>
+            <p>If you no longer want to see this, click <a href="{{ url_for('logout') }}">here</a>.</p>
+            {% endif %}
+        </main>
+    </body>
+</html>
